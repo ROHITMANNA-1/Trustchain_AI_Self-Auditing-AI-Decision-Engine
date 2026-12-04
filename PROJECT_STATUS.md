@@ -25,13 +25,14 @@ Last Updated: 2026-12-04
 
 ## Environment & Infrastructure Status
 
-- **MySQL Status:** Local `MySQL80` service is running on `127.0.0.1:3306` (requires password for `root` or `trustchain_user` to execute `alembic upgrade head`).
+- **MySQL Status:** Connected to live managed MySQL (`d7ea-3.h.filess.io:61032`, database `trustchain_ai_giftwarmat`). `alembic upgrade head` succeeded and created all 20 InnoDB `utf8mb4` tables.
 - **Real-World Data Status:** `datasets/real_world/openml_credit_g.csv` (1,000 records, 21 fields) + `openml_credit_g_provenance.json` fetched and validated.
 - **Deployment Status:** Dockerfiles, `docker-compose.yml`, `render.yaml`, and `frontend/vercel.json` created and ready.
-- **Public URLs:** Pending external provider authorization (GitHub, Managed MySQL, Render, Vercel).
+- **Public URLs:** Pending GitHub push, Render backend deploy, and Vercel frontend deploy.
 
 ## Test Results
 
-- **Backend (`pytest`):** 5 passed in `tests/test_trustchain_api.py` (health, auth, valid decision, ₹80k vs ₹45k conflict + graph + audit + PDF + counterfactual + feedback + calibration guard, missing info + tamper detection, invalid upload rejection).
+- **Live MySQL Integration (`tests/test_mysql_integration.py`):** 1 passed (all 20 MySQL tables verified, `/health` connected, full registration + ₹80k vs ₹45k conflict decision + audit integrity verified on live MySQL).
+- **Backend Unit/API (`tests/test_trustchain_api.py`):** 5 passed.
 - **Frontend (`vitest`):** 1 passed in `src/App.test.tsx`.
 - **Frontend Build (`tsc -b && vite build`):** Passed cleanly.

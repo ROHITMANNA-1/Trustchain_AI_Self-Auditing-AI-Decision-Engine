@@ -32,7 +32,10 @@ class Settings(BaseSettings):
     DATABASE_URL: str = ""
 
     # CORS
-    BACKEND_CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    BACKEND_CORS_ORIGINS: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "https://trustchain-ai-self-auditing-ai-deci.vercel.app"
+    )
 
     # Storage & Limits
     UPLOAD_DIR: str = "./uploads"
@@ -63,7 +66,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [origin.strip() for origin in self.BACKEND_CORS_ORIGINS.split(",") if origin.strip()]
+        return [origin.strip().rstrip("/") for origin in self.BACKEND_CORS_ORIGINS.split(",") if origin.strip()]
 
     @property
     def allowed_extensions_list(self) -> List[str]:

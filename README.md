@@ -31,22 +31,6 @@ TrustChain AI is an open-source, self-auditing AI Decision Intelligence and Gove
 
 ---
 
-## Hackathon Demo Walkthrough (₹80,000 vs ₹45,000 Conflict Scenario)
-
-1. Open https://trustchain-ai-self-auditing-ai-deci.vercel.app → click **Explore Live Demo** → **Register**.
-2. Go to **New Decision** → click **Load ₹80k vs ₹45k Conflict Demo** → **Run Self-Auditing Decision Engine**.
-3. Inspect the **REVIEW** decision triggered by the `43.8%` numeric contradiction on `monthly_income`.
-4. Explore all **11 Decision Detail Tabs**: Overview, Evidence, Provenance, Conflicts, Missing Information, Confidence, **Evidence Graph**, Reasoning Trace, **Audit History** (SHA-256 verification + JSON/PDF export), **Outcome Feedback**, and **Counterfactual Analysis** (simulate resolving the conflict → flips to `APPROVE`).
-
----
-
-## Target Domains
-
-- **Domain A:** Financial Risk Assessment
-- **Domain B:** Insurance Claims Assessment
-- **Domain C:** General Enterprise Decision Intelligence
-
----
 
 ## Technology Stack
 
